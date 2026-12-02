@@ -1,0 +1,8 @@
+{
+  "name": "Visuality",
+  "entry": "Visuality.dll",
+  "version": "1.0.0",
+  "type": "native",
+  "platform": "client",
+  "description": "Faithful Bedrock port of Visuality: crystal & ore sparkles, shiny armor, mob hit particles, slime blobs, creeper charge sparks, soul particles, and rain water circles."
+}

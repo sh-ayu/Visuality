@@ -1,0 +1,22 @@
+format = 4
+id = "github.com/sh-ayu/Visuality"
+version = "1.0.0"
+
+[info]
+name = "Visuality"
+description = "Faithful Bedrock port of Visuality: crystal & ore sparkles, shiny armor, mob hit particles, slime blobs, creeper charge sparks, soul particles, and rain water circles."
+tags = ["visual", "immersive"]
+logo = "https://raw.githubusercontent.com/sh-ayu/Visuality/main/assets/icon.png"
+
+[[variants.""]]
+side = "client"
+platform = "win-x64"
+preserve = ["mods/Visuality/config/"]
+
+[variants."".deps]
+"github.com/LiteLDev/LeviLamina#client" = "26.60.*"
+
+[[variants."".assets]]
+type = "zip"
+urls = ["https://{{id}}/releases/download/v{{version}}/Visuality-client-windows-x64.zip"]
+place = [{ src = "Visuality/", dest = "mods/Visuality/" }]

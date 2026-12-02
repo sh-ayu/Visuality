@@ -1,0 +1,192 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AFAlimru/ModMenuBE/main/schema/modmenu.schema.json",
+  "authors": [
+    "sh-ayu"
+  ],
+  "license": "MIT",
+  "icon": "icon.png",
+  "badges": [
+    "client"
+  ],
+  "lip": "github.com/sh-ayu/Visuality",
+  "links": {
+    "source": "https://github.com/sh-ayu/Visuality"
+  },
+  "config": {
+    "files": [
+      {
+        "path": "config/config.json",
+        "hidden": [
+          "version"
+        ],
+        "listedOnly": true,
+        "restartRequired": false,
+        "sections": [
+          {
+            "title": {
+              "en_US": "General",
+              "ja_JP": "全般"
+            },
+            "options": [
+              {
+                "key": "enabled",
+                "label": {
+                  "en_US": "Enabled",
+                  "ja_JP": "有効"
+                }
+              },
+              {
+                "key": "density",
+                "label": {
+                  "en_US": "Density",
+                  "ja_JP": "密度"
+                },
+                "description": {
+                  "en_US": "Multiplier for particle spawn frequency (0 to 4).",
+                  "ja_JP": "パーティクルが出る頻度の倍率（0〜4）"
+                },
+                "min": 0,
+                "max": 4,
+                "step": 0.25
+              },
+              {
+                "key": "maxParticles",
+                "label": {
+                  "en_US": "Maximum particles",
+                  "ja_JP": "パーティクルの上限"
+                },
+                "min": 50,
+                "max": 4000,
+                "step": 50
+              },
+              {
+                "key": "blockRadius",
+                "label": {
+                  "en_US": "Block search radius",
+                  "ja_JP": "ブロック検索半径"
+                },
+                "min": 4,
+                "max": 32,
+                "step": 1
+              },
+              {
+                "key": "debug",
+                "label": {
+                  "en_US": "Debug log",
+                  "ja_JP": "デバッグログ"
+                },
+                "description": {
+                  "en_US": "Writes particle and source counts to the log every 5 seconds.",
+                  "ja_JP": "5秒ごとにパーティクル数と発生源数をログ出力します"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Effects",
+              "ja_JP": "エフェクト"
+            },
+            "options": [
+              {
+                "key": "sparkleEnabled",
+                "label": {
+                  "en_US": "Crystal sparkles",
+                  "ja_JP": "アメジストのきらめき"
+                }
+              },
+              {
+                "key": "shinyBlocksEnabled",
+                "label": {
+                  "en_US": "Shiny blocks (ores)",
+                  "ja_JP": "鉱石のきらめき"
+                }
+              },
+              {
+                "key": "shinyArmorEnabled",
+                "label": {
+                  "en_US": "Shiny armor",
+                  "ja_JP": "金・ダイヤ防具のきらめき"
+                }
+              },
+              {
+                "key": "hitParticlesEnabled",
+                "label": {
+                  "en_US": "Hit particles",
+                  "ja_JP": "攻撃ヒット時のパーティクル"
+                },
+                "description": {
+                  "en_US": "Bones from skeletons, feathers from chickens, emeralds from villagers.",
+                  "ja_JP": "スケルトンから骨、ニワトリから羽、村人からエメラルドが出ます"
+                }
+              },
+              {
+                "key": "slimeEnabled",
+                "label": {
+                  "en_US": "Slime blobs",
+                  "ja_JP": "スライムの飛沫"
+                }
+              },
+              {
+                "key": "chargeEnabled",
+                "label": {
+                  "en_US": "Charged creeper sparks",
+                  "ja_JP": "帯電クリーパーの火花"
+                }
+              },
+              {
+                "key": "soulEnabled",
+                "label": {
+                  "en_US": "Soul particles",
+                  "ja_JP": "ソウルサンドの魂"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "en_US": "Water Circles",
+              "ja_JP": "雨の波紋"
+            },
+            "options": [
+              {
+                "key": "waterCirclesEnabled",
+                "label": {
+                  "en_US": "Water circles in rain",
+                  "ja_JP": "雨天時の水面波紋"
+                }
+              },
+              {
+                "key": "waterCirclesColored",
+                "label": {
+                  "en_US": "Biome water tint",
+                  "ja_JP": "バイオームの水色を反映"
+                }
+              },
+              {
+                "key": "waterCirclesDensity",
+                "label": {
+                  "en_US": "Water circles density",
+                  "ja_JP": "波紋の密度"
+                },
+                "min": 0,
+                "max": 30,
+                "step": 1
+              },
+              {
+                "key": "waterCirclesRadius",
+                "label": {
+                  "en_US": "Water circles radius",
+                  "ja_JP": "波紋の半径"
+                },
+                "min": 4,
+                "max": 32,
+                "step": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

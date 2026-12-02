@@ -1,0 +1,8 @@
+.xmake/
+build/
+bin/
+release/*.zip
+*.user
+*.pdb
+*.log
+__pycache__/
