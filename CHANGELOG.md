@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-07
 
 ### Added
 - Faithful client-side Bedrock (LeviLamina Client 26.60.*) port of Visuality by Alexey Belyaev (MIT).
