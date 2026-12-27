@@ -1,6 +1,7 @@
 #include "mod/Renderer.h"
 
 #include "core/Atlas.h"
+#include "mod/LLCompat.h"
 
 #include <algorithm>
 #include <atomic>
@@ -45,6 +46,8 @@
 #include "mc/deps/minecraft_renderer/resources/ServerTexture.h"
 #include "mc/deps/renderer/Camera.h"
 #include "mc/deps/renderer/MatrixStack.h"
+
+using llcompat::raw;
 
 namespace visuality {
 
@@ -263,8 +266,8 @@ std::optional<Basis> basisFor(LevelRendererPlayer const* renderer, BaseActorRend
 } // namespace
 
 void ParticleRenderer::captureCamera(LevelRendererPlayer const* renderer, mce::Camera& cam) {
-    if (cam.viewMatrixStack->stack->empty()) return;
-    auto const& view = *cam.viewMatrixStack->top()._m;
+    if (raw(raw(cam.viewMatrixStack).stack).empty()) return;
+    auto const& view = raw(raw(cam.viewMatrixStack).top()._m);
     Vec const   right{view[0][0], view[1][0], view[2][0]};
     Vec const   up{view[0][1], view[1][1], view[2][1]};
     Vec const   forward{-view[0][2], -view[1][2], -view[2][2]};

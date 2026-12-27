@@ -8,6 +8,7 @@
 #include "core/Particles.h"
 #include "core/Types.h"
 #include "mod/Renderer.h"
+#include "mod/LLCompat.h"
 
 #include <algorithm>
 #include <array>
@@ -137,7 +138,7 @@ std::uint64_t eventKey(Kind kind, std::uint64_t id) {
 }
 
 bool isSolidBlock(Block const& block) {
-    return block.mCachedComponentData->mIsSolid && !block.isAir();
+    return llcompat::raw(block.mCachedComponentData).mIsSolid && !block.isAir();
 }
 
 // Caller holds gStateMutex.
@@ -367,7 +368,7 @@ void sampleBlocks(LocalPlayer& player) {
 
 void emitHitBurst(Actor const& actor, BlockSource const& region) {
     if (!gConfig.hitParticlesEnabled || gConfig.density <= 0.0f) return;
-    auto const& idStr = actor.getActorIdentifier().mCanonicalName->getString();
+    auto const& idStr = llcompat::raw(actor.getActorIdentifier().mCanonicalName).getString();
     auto        kind  = gRules.hitParticleFor(idStr);
     if (!kind) return;
 
@@ -483,7 +484,7 @@ void scanActors(LocalPlayer& player, Level& level, ClientInstance& client) {
         // 4. Slime landing blobs & health-based hit fallback
         bool const isSlime   = actor->isType(ActorType::Slime);
         bool const isHitMob  = gConfig.hitParticlesEnabled
-                            && gRules.hitParticleFor(actor->getActorIdentifier().mCanonicalName->getString()).has_value();
+                            && gRules.hitParticleFor(llcompat::raw(actor->getActorIdentifier().mCanonicalName).getString()).has_value();
 
         if (!isSlime && !isHitMob) continue;
 
@@ -655,7 +656,7 @@ LL_TYPE_INSTANCE_HOOK(
         FlightGuard guard;
         if (guard && packet.mEventId == ActorEvent::Hurt) {
             std::lock_guard lock(gEventMutex);
-            if (gPendingHurts.size() < 64) gPendingHurts.push_back(packet.mRuntimeId->rawID);
+            if (gPendingHurts.size() < 64) gPendingHurts.push_back(llcompat::raw(packet.mRuntimeId).rawID);
         }
     }
     origin(source, packet);
